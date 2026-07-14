@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merin Bobby — SDE Portfolio · DENDO</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root{
+    --bg:#0F1319;
+    --surface:#171E27;
+    --surface-2:#212A36;
+    --border: rgba(255,255,255,0.08);
+    --border-2: rgba(255,255,255,0.14);
+    --text:#ECEFF3;
+    --text-muted:#8993A6;
+    --text-dim:#5B6472;
+    --amber:#FFB020;
+    --green:#34D399;
+    --coral:#FF6B5B;
+    --radius:14px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{ font-family:'Space Grotesk', sans-serif; letter-spacing:-0.01em; }
+
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  ::selection{ background:var(--amber); color:#0F1319; }
+
+  /* ---------- shell ---------- */
+  .wrap{ max-width:1100px; margin:0 auto; padding:0 28px; }
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(15,19,25,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:16px;
+  }
+  .logo-mark{
+    width:30px; height:30px; border-radius:8px;
+    background:linear-gradient(135deg, var(--amber), #ff8a3d);
+    display:flex; align-items:center; justify-content:center;
+    color:#0F1319; font-size:13px; font-weight:700;
+  }
+  .nav-links{ display:flex; gap:28px; font-size:14px; color:var(--text-muted); }
+  .nav-links a:hover{ color:var(--text); }
+  .status-pill{
+    display:flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace; font-size:11px;
+    color:var(--green); border:1px solid var(--border-2);
+    padding:6px 12px; border-radius:999px;
+    background:rgba(52,211,153,0.06);
+  }
+  .dot{ width:7px; height:7px; border-radius:50%; background:var(--green);
+    box-shadow:0 0 0 0 rgba(52,211,153,0.6); animation:pulse 2s infinite; }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(52,211,153,0.5); }
+    70%{ box-shadow:0 0 0 8px rgba(52,211,153,0); }
+    100%{ box-shadow:0 0 0 0 rgba(52,211,153,0); }
+  }
+  @media (max-width:720px){ .nav-links{ display:none; } }
+
+  /* ---------- route rail ---------- */
+  .route-wrap{ display:grid; grid-template-columns:56px 1fr; position:relative; }
+  .rail{ position:relative; }
+  .rail-line{
+    position:absolute; left:27px; top:0; bottom:0; width:2px;
+    background:linear-gradient(var(--border-2), var(--border-2));
+  }
+  .marker{
+    position:absolute; left:16px; width:22px; height:22px; border-radius:50%;
+    background:var(--surface); border:2px solid var(--border-2);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono', monospace; font-size:9px; color:var(--text-dim);
+    transition:all .4s ease;
+  }
+  .marker.active{
+    border-color:var(--amber); color:var(--amber);
+    box-shadow:0 0 0 4px rgba(255,176,32,0.12);
+  }
+  @media (max-width:720px){
+    .route-wrap{ grid-template-columns:1fr; }
+    .rail{ display:none; }
+  }
+
+  section{ padding:90px 0; border-bottom:1px solid var(--border); }
+  section:last-of-type{ border-bottom:none; }
+
+  .stop-code{
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--amber);
+    letter-spacing:0.08em; display:block; margin-bottom:14px;
+  }
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ---------- hero ---------- */
+  .hero{ padding-top:80px; padding-bottom:70px; border-bottom:1px solid var(--border); }
+  .hero-grid{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center; }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--amber);
+    letter-spacing:0.1em; margin-bottom:18px; display:block;
+  }
+  .hero h1{ font-size:44px; font-weight:700; line-height:1.12; margin-bottom:20px; }
+  .hero h1 em{ font-style:normal; color:var(--amber); }
+  .hero p.sub{ color:var(--text-muted); font-size:16px; max-width:520px; margin-bottom:30px; }
+
+  .btn-row{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:34px; }
+  .btn{
+    font-family:'Inter', sans-serif; font-size:14px; font-weight:600;
+    padding:12px 22px; border-radius:9px; cursor:pointer; border:1px solid transparent;
+    transition:transform .15s ease, opacity .15s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary{ background:var(--amber); color:#171000; }
+  .btn-secondary{ border-color:var(--border-2); color:var(--text); }
+
+  .stat-row{ display:flex; gap:28px; flex-wrap:wrap; }
+  .stat{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text-dim); }
+  .stat b{ display:block; color:var(--text); font-size:15px; font-family:'Space Grotesk',sans-serif; }
+
+  /* ticket card */
+  .ticket{
+    background:var(--surface); border:1px solid var(--border-2); border-radius:var(--radius);
+    padding:22px; position:relative; overflow:hidden;
+  }
+  .ticket::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg, var(--amber), var(--green));
+  }
+  .ticket-row{ display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-dim); margin-bottom:16px; }
+  .ticket-path{ display:flex; align-items:center; justify-content:space-between; margin:22px 0; }
+  .ticket-point{ text-align:center; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; }
+  .ticket-point span{ display:block; font-family:'JetBrains Mono',monospace; font-weight:400; font-size:10px; color:var(--text-dim); margin-top:4px; }
+  .ticket-line{ flex:1; height:2px; margin:0 12px; background:repeating-linear-gradient(90deg, var(--border-2) 0 6px, transparent 6px 12px); position:relative; }
+  .ticket-line .progress{ position:absolute; left:0; top:0; height:100%; width:0%; background:var(--amber); animation:fill 1.8s ease forwards .4s; }
+  @keyframes fill{ to{ width:72%; } }
+  .ticket-status{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--green); text-align:center; margin-top:6px; }
+  .ticket-foot{ display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+  .chip{
+    font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted);
+    border:1px solid var(--border-2); padding:4px 10px; border-radius:999px;
+  }
+
+  /* ---------- about ---------- */
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+  @media (max-width:800px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-grid h2{ font-size:30px; margin-bottom:18px; }
+  .about-grid p{ color:var(--text-muted); margin-bottom:16px; }
+  .about-grid p b{ color:var(--text); font-weight:600; }
+  .note-box{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:20px; margin-top:6px;
+  }
+  .note-box .stop-code{ margin-bottom:8px; }
+  .note-box p{ font-size:14px; color:var(--text-muted); margin:0; }
+
+  /* ---------- stack ---------- */
+  h2.section-title{ font-size:30px; margin-bottom:10px; }
+  p.section-sub{ color:var(--text-muted); margin-bottom:40px; max-width:560px; }
+
+  .fleet-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  @media (max-width:800px){ .fleet-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .fleet-grid{ grid-template-columns:1fr; } }
+  .fleet-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:20px;
+  }
+  .fleet-card h3{ font-size:14px; color:var(--amber); margin-bottom:12px; font-family:'JetBrains Mono',monospace; font-weight:500; letter-spacing:0.03em; }
+  .fleet-card ul{ list-style:none; }
+  .fleet-card li{ font-size:14px; color:var(--text-muted); padding:4px 0; }
+
+  /* ---------- deliveries / projects ---------- */
+  .delivery{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:26px; margin-bottom:20px; transition:border-color .2s ease, transform .2s ease;
+  }
+  .delivery:hover{ border-color:var(--border-2); transform:translateY(-2px); }
+  .delivery-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:12px; flex-wrap:wrap; }
+  .delivery-code{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-dim); }
+  .delivery-title{ font-size:19px; font-weight:600; margin-top:4px; }
+  .delivery-status{
+    font-family:'JetBrains Mono',monospace; font-size:10px; padding:5px 10px; border-radius:999px;
+    white-space:nowrap; height:fit-content;
+  }
+  .status-delivered{ background:rgba(52,211,153,0.1); color:var(--green); border:1px solid rgba(52,211,153,0.25); }
+  .status-transit{ background:rgba(255,176,32,0.1); color:var(--amber); border:1px solid rgba(255,176,32,0.25); }
+  .delivery p.desc{ color:var(--text-muted); font-size:14.5px; margin-bottom:14px; }
+  .tag-row{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .tag{ font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--text-muted); background:var(--surface-2); padding:4px 10px; border-radius:6px; }
+  .metric{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--amber); margin-bottom:14px; }
+  .relevance{
+    border-left:2px solid var(--green); padding-left:12px; font-size:13px; color:var(--text-muted);
+    font-style:normal;
+  }
+  .relevance b{ color:var(--green); font-family:'JetBrains Mono',monospace; font-weight:500; font-size:11px; display:block; margin-bottom:4px; }
+
+  /* ---------- checkpoints ---------- */
+  .check-grid{ display:flex; flex-wrap:wrap; gap:10px; }
+  .check{
+    font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--text-muted);
+    border:1px solid var(--border); padding:8px 14px; border-radius:8px;
+  }
+
+  /* ---------- beyond code ---------- */
+  .beyond{ display:flex; gap:16px; flex-wrap:wrap; }
+  .beyond-card{ flex:1; min-width:220px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:18px; }
+  .beyond-card h3{ font-size:14px; margin-bottom:6px; }
+  .beyond-card p{ font-size:13px; color:var(--text-muted); }
+
+  /* ---------- contact ---------- */
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:30px; }
+  @media (max-width:700px){ .contact-grid{ grid-template-columns:1fr; } }
+  .contact-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:18px 20px; display:flex; justify-content:space-between; align-items:center;
+  }
+  .contact-card .label{ font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-dim); display:block; margin-bottom:4px; }
+  .contact-card .value{ font-size:14.5px; font-weight:500; }
+  .contact-card:hover{ border-color:var(--border-2); }
+
+  footer{ padding:36px 0; text-align:center; }
+  footer p{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-dim); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo"><span class="logo-mark">MB</span> Merin Bobby</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#stack">Stack</a>
+        <a href="#deliveries">Deliveries</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="status-pill"><span class="dot"></span> OPEN — CAMPUS SDE 2026</div>
+    </nav>
+  </div>
+</header>
+
+<div class="route-wrap">
+  <div class="rail"><div class="rail-line"></div></div>
+
+  <div>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">SDE PORTFOLIO — DENDO CAMPUS HIRING DRIVE</span>
+          <h1>I build systems that get things there — <em>on time, every time.</em></h1>
+          <p class="sub">Final-year B.Tech CSE student at Jyothi Engineering College (KTU, 2019 scheme), Thrissur. I build the trust, security, and reliability layer underneath software that can't afford to fail silently — the same layer DENDO runs its last mile on.</p>
+          <div class="btn-row">
+            <a href="#deliveries" class="btn btn-primary">See the deliveries ↓</a>
+            <a href="#contact" class="btn btn-secondary">Say hello</a>
+          </div>
+          <div class="stat-row">
+            <div class="stat"><b>4</b>Projects shipped</div>
+            <div class="stat"><b>59.6%</b>AI agent accuracy, 19 days</div>
+            <div class="stat"><b>Blockchain</b>+ biometric trust systems</div>
+          </div>
+        </div>
+
+        <div class="ticket">
+          <div class="ticket-row"><span>ROUTE ID · MB-SDE-01</span><span>DENDO · CAMPUS 2026</span></div>
+          <div class="ticket-path">
+            <div class="ticket-point">IDEA<span>origin</span></div>
+            <div class="ticket-line"><div class="progress"></div></div>
+            <div class="ticket-point">PROD<span>destination</span></div>
+          </div>
+          <div class="ticket-status">● IN TRANSIT — READY FOR INTERVIEW</div>
+          <div class="ticket-foot">
+            <span class="chip">Python</span>
+            <span class="chip">Flask</span>
+            <span class="chip">Blockchain</span>
+            <span class="chip">OpenCV</span>
+            <span class="chip">Docker</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="reveal">
+      <div class="wrap about-grid">
+        <div>
+          <span class="stop-code">ST-00 · ORIGIN</span>
+          <h2>Where this starts</h2>
+          <p>I'm <b>Merin Bobby</b>, a final-year Computer Science Engineering student under KTU, currently in S7, based in <b>Thrissur, Kerala</b>. Placement season is here, and I've spent the last few years building projects that force me to actually understand what I'm shipping rather than copy a working solution.</p>
+          <p>My family runs a <b>spices and food distribution business</b> — GST and FSSAI registered, supplying small shops across Kerala. Watching that business try to go digital taught me first-hand what local vendors actually need from technology: not more features, just <b>speed, reliability, and something they can trust</b>. That's the exact problem DENDO is solving at scale, which is what draws me to this role.</p>
+        </div>
+        <div class="note-box">
+          <span class="stop-code">WHY DENDO</span>
+          <p>DENDO connects customers to local businesses through food delivery, quick commerce, and hyperlocal transportation — infrastructure that has to stay fast and dependable while quietly earning trust from vendors, riders, and customers at once. That's the same trade-off I've been building toward: systems where correctness and speed both have to hold, because the person on the other end is a real vendor or a real customer, not a test case.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section id="stack" class="reveal">
+      <div class="wrap">
+        <span class="stop-code">ST-01 · FLEET</span>
+        <h2 class="section-title">What I build with</h2>
+        <p class="section-sub">The stack I actually shipped projects with — not a checklist, a fleet I've driven.</p>
+        <div class="fleet-grid">
+          <div class="fleet-card">
+            <h3>LANGUAGES</h3>
+            <ul><li>Python</li><li>JavaScript</li><li>SQL</li><li>C</li></ul>
+          </div>
+          <div class="fleet-card">
+            <h3>BACKEND & SYSTEMS</h3>
+            <ul><li>Flask</li><li>SQLite</li><li>REST APIs</li><li>Docker · WSL2</li></ul>
+          </div>
+          <div class="fleet-card">
+            <h3>SECURITY & TRUST</h3>
+            <ul><li>Cryptographic signing</li><li>Hashing · CSRF protection</li><li>Biometric-gated access</li><li>Blockchain fundamentals</li></ul>
+          </div>
+          <div class="fleet-card">
+            <h3>AI / ML & AGENTS</h3>
+            <ul><li>OpenCV · MediaPipe</li><li>Agent frameworks (OpenHands SDK)</li><li>Prompt & context engineering</li></ul>
+          </div>
+          <div class="fleet-card">
+            <h3>CS FOUNDATIONS</h3>
+            <ul><li>Data Structures & Algorithms</li><li>OS · DBMS · COA</li><li>Theory of Computation</li></ul>
+          </div>
+          <div class="fleet-card">
+            <h3>TOOLING</h3>
+            <ul><li>Git · GitHub</li><li>LeetCode · HackerRank</li><li>DaVinci Resolve · Affinity Designer</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DELIVERIES -->
+    <section id="deliveries" class="reveal">
+      <div class="wrap">
+        <span class="stop-code">ST-02 · DELIVERIES</span>
+        <h2 class="section-title">Projects, shipped</h2>
+        <p class="section-sub">Four builds, each one solving a version of the same problem DENDO runs on daily: move fast, don't break trust.</p>
+
+        <div class="delivery">
+          <div class="delivery-head">
+            <div><span class="delivery-code">DEL-01</span><div class="delivery-title">Blockchain Digital Evidence Chain-of-Custody</div></div>
+            <span class="delivery-status status-transit">IN PROGRESS — MAJOR PROJECT</span>
+          </div>
+          <p class="desc">A tamper-evident chain-of-custody system for digital evidence, extending an earlier mini-project. Every handoff is signed with a private key gated behind biometric access for cryptographic non-repudiation, and a behavioral anomaly detector baselines each user's normal access pattern (UEBA-style) to flag deviations in real time.</p>
+          <div class="tag-row">
+            <span class="tag">Blockchain</span><span class="tag">Cryptography</span><span class="tag">Biometric Auth</span><span class="tag">Anomaly Detection</span><span class="tag">Python</span>
+          </div>
+          <div class="relevance"><b>WHY IT MATTERS TO DENDO</b>Same trust problem DENDO solves for every order — proving what happened, when, and by whom, without anyone quietly rewriting the record.</div>
+        </div>
+
+        <div class="delivery">
+          <div class="delivery-head">
+            <div><span class="delivery-code">DEL-02</span><div class="delivery-title">FraudShield Fusion</div></div>
+            <span class="delivery-status status-delivered">DELIVERED</span>
+          </div>
+          <p class="desc">An AI-assisted fraud detection system built on Flask and SQLite, screening suspicious activity through the VirusTotal API, with CSRF protection and salted hashing secured throughout.</p>
+          <div class="tag-row">
+            <span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">VirusTotal API</span><span class="tag">CSRF Protection</span>
+          </div>
+        </div>
+
+        <div class="delivery">
+          <div class="delivery-head">
+            <div><span class="delivery-code">DEL-03</span><div class="delivery-title">Autonomous Research Agent — Sentient Arena OfficeQA</div></div>
+            <span class="delivery-status status-delivered">DELIVERED — RANKED 19/34</span>
+          </div>
+          <p class="desc">Built an autonomous AI agent from zero prior coding experience in 19 days, to answer expert-level financial questions over a large U.S. Treasury document corpus — fully offline, inside a Docker sandbox. Used WSL2, the OpenHands SDK, and MiniMax M2 via OpenRouter across 17 controlled live submissions.</p>
+          <div class="tag-row">
+            <span class="tag">Docker · WSL2</span><span class="tag">Agent Frameworks</span><span class="tag">OpenRouter</span><span class="tag">Prompt Engineering</span>
+          </div>
+          <div class="metric">59.6% accuracy · 19th of 34 competitors, from a standing start</div>
+        </div>
+
+        <div class="delivery">
+          <div class="delivery-head">
+            <div><span class="delivery-code">DEL-04</span><div class="delivery-title">Gesture-Controlled Presentation</div></div>
+            <span class="delivery-status status-delivered">DELIVERED</span>
+          </div>
+          <p class="desc">A touch-free presentation controller using OpenCV and MediaPipe hand-tracking, with multi-gesture support, refined swipe detection, and a live HUD overlay, driven through PyAutoGUI.</p>
+          <div class="tag-row">
+            <span class="tag">OpenCV</span><span class="tag">MediaPipe</span><span class="tag">PyAutoGUI</span><span class="tag">Computer Vision</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKPOINTS -->
+    <section class="reveal">
+      <div class="wrap">
+        <span class="stop-code">ST-03 · CHECKPOINTS</span>
+        <h2 class="section-title">Fundamentals, exam-tested</h2>
+        <p class="section-sub">Core CSE coursework, kept sharp through structured, PYQ-driven practice.</p>
+        <div class="check-grid">
+          <span class="check">Data Structures</span>
+          <span class="check">Algorithm Analysis & Design</span>
+          <span class="check">Compiler Design</span>
+          <span class="check">Operating Systems</span>
+          <span class="check">DBMS</span>
+          <span class="check">Computer Organization & Architecture</span>
+          <span class="check">Theory of Computation</span>
+          <span class="check">Programming in Python</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEYOND CODE -->
+    <section class="reveal">
+      <div class="wrap">
+        <span class="stop-code">ST-04 · BEYOND CODE</span>
+        <h2 class="section-title">What else I bring</h2>
+        <div class="beyond">
+          <div class="beyond-card">
+            <h3>Design & video</h3>
+            <p>DaVinci Resolve editing and Affinity Designer graphic work — useful for a role that touches product, marketing, or vendor-facing content.</p>
+          </div>
+          <div class="beyond-card">
+            <h3>Media coordination</h3>
+            <p>Media coordinator for a youth organization — planning content and communication for a real audience, not just a portfolio piece.</p>
+          </div>
+          <div class="beyond-card">
+            <h3>Small business, up close</h3>
+            <p>Hands-on with a family food distribution business — the closest thing to a real "local vendor" perspective on what DENDO builds for.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <div class="wrap">
+        <span class="stop-code">ST-05 · DROP A PIN</span>
+        <h2 class="section-title">Let's talk</h2>
+        <p class="section-sub">Reach out directly, or check the details below.</p>
+        <div class="contact-grid">
+          <a class="contact-card" href="mailto:merinbobby39@gmail.com">
+            <div><span class="label">EMAIL</span><span class="value">merinbobby39@gmail.com</span></div><span>→</span>
+          </a>
+          <a class="contact-card" href="tel:+917025959966">
+            <div><span class="label">PHONE</span><span class="value">+91 70259 59966</span></div><span>→</span>
+          </a>
+          <a class="contact-card" href="https://github.com/rosa-7" target="_blank">
+            <div><span class="label">GITHUB</span><span class="value">github.com/rosa-7</span></div><span>→</span>
+          </a>
+          <a class="contact-card" href="https://www.linkedin.com/in/merin-bobby/" target="_blank">
+            <div><span class="label">LINKEDIN</span><span class="value">linkedin.com/in/merin-bobby</span></div><span>→</span>
+          </a>
+          <div class="contact-card">
+            <div><span class="label">LOCATION</span><span class="value">Thrissur, Kerala, India</span></div>
+          </div>
+          <div class="contact-card">
+            <div><span class="label">EDUCATION</span><span class="value">B.Tech CSE, Jyothi Engineering College (KTU)</span></div>
+          </div>
+          <div class="contact-card">
+            <div><span class="label">CGPA</span><span class="value">8.43</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>BUILT FOR DENDO'S CAMPUS SDE DRIVE · 2026 · ROUTE COMPLETE</p>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el=>io.observe(el));
+
+  // route rail markers
+  function buildRail(){
+    const rail = document.querySelector('.rail');
+    if(!rail || window.innerWidth <= 720) return;
+    rail.querySelectorAll('.marker').forEach(m=>m.remove());
+    const stops = document.querySelectorAll('.stop-code');
+    const railTop = rail.getBoundingClientRect().top + window.scrollY;
+    stops.forEach((s, i)=>{
+      const rect = s.getBoundingClientRect();
+      const top = rect.top + window.scrollY - railTop;
+      const marker = document.createElement('div');
+      marker.className = 'marker';
+      marker.style.top = top + 'px';
+      marker.textContent = String(i).padStart(2,'0');
+      marker.dataset.target = s.closest('section').id || '';
+      rail.appendChild(marker);
+    });
+  }
+  window.addEventListener('load', buildRail);
+  window.addEventListener('resize', buildRail);
+
+  function updateActiveMarker(){
+    const markers = document.querySelectorAll('.marker');
+    if(!markers.length) return;
+    const sections = document.querySelectorAll('section');
+    let activeIdx = 0;
+    sections.forEach((s, i)=>{
+      const rect = s.getBoundingClientRect();
+      if(rect.top < window.innerHeight * 0.4) activeIdx = i;
+    });
+    markers.forEach((m,i)=> m.classList.toggle('active', i === Math.min(activeIdx, markers.length-1)));
+  }
+  window.addEventListener('scroll', updateActiveMarker);
+  window.addEventListener('load', updateActiveMarker);
+</script>
+
+</body>
+</html>
